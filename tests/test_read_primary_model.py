@@ -62,6 +62,22 @@ class ReadPrimaryModelTests(unittest.TestCase):
                          ("openai/gpt-6.1-sol-2026-11-01", "xhigh", "sol"))
         self.assertEqual(second["timestamp"], "2026-11-14T02:00:00Z")
 
+    def test_known_families_keep_their_policy_across_versions(self):
+        for model, family, effort in (
+            ("openai/gpt-6.3-astra-2026-12-11", "astra", "persistent"),
+            ("gpt-7-astra", "astra", "high"),
+            ("gpt-7.10-sol", "sol", "medium"),
+            ("vendor/gpt-8.2.1-terra-20300101", "terra", "low"),
+            ("gpt-5.6-luna", "luna", "high"),
+        ):
+            with self.subTest(model=model):
+                self._write_rollout(record("turn_context", {"model": model, "effort": effort}))
+                result = self._read()
+                self.assertEqual(result["status"], "ok")
+                self.assertEqual(result["model"], model)
+                self.assertEqual(result["routing_policy"], family)
+                self.assertEqual(result["effort"], effort)
+
     def test_unknown_latest_context_does_not_backtrack_or_fabricate_model(self):
         self._write_rollout(
             record("turn_context", {"model": "gpt-6-astra", "effort": "max"}),
@@ -168,6 +184,14 @@ class ReadPrimaryModelTests(unittest.TestCase):
             ("gpt-6.1-sol", "sol"),
             ("gpt-6.2-sol", "sol"),
             ("gpt-6.2-astra", "astra"),
+            ("gpt-6.3-astra", "astra"),
+            ("gpt-6.10-terra", "terra"),
+            ("gpt-6..3-astra", None),
+            ("gpt-6.-sol", None),
+            ("gpt-latest-luna", None),
+            ("gpt-7", None),
+            ("gpt-6.3-unknown", None),
+            ("gpt-6.3-astra-custom", None),
             ("openai/gpt-6.2-astra-2026-11-20", "astra"),
             ("provider/gpt-5.6-terra-2026-11-01", "terra"),
             ("gpt-5.6-luna", "luna"),

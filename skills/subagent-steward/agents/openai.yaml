@@ -1,7 +1,7 @@
 interface:
   display_name: "Subagent Steward"
-  short_description: "Delegate tasks to Luna, Terra, and Sol"
-  default_prompt: "使用 $subagent-steward 完成任务：保留所选主模型和推理强度，遵守当前角色与根主智能体允许的委派模型族，按任务需要直接完成或在该范围内交办完整结果；可并行拆分有用的独立工作，并验收实际产物和证据。"
+  short_description: "Delegate tasks to Astra, Sol, Terra, and Luna"
+  default_prompt: "使用 $subagent-steward，按任务需要决定分工，利用有益的并行机会并验收结果。"
 
 policy:
   allow_implicit_invocation: true
