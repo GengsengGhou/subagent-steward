@@ -35,9 +35,11 @@ Choose for the whole task, weighing quality, time, tool fit, and total cost. Any
 
 ## Use what the client supports
 
-Follow the native tool's override rules. Use current worker options or consult `list_agent_models` once this turn when needed and available. If discovery fails, rely on the dispatch tool's own options and known inheritance behavior.
+Choose each worker's model and reasoning effort independently for its task. Pass each setting explicitly when the native tool permits. With `collaboration.spawn_agent`, use `fork_turns: "none"` and a self-contained assignment for overrides. If only effort is selectable, still choose it. Inherit settings when they fit or the client requires it, within the root's limits.
 
-If the user requires a specific model, report unavailability and substitute only as authorized. Otherwise, prefer the newest compatible version in the chosen family. Compare version components numerically and fall back from newest to oldest within that family. Never invent IDs. Inherit only when the effective family is known to fit the root's limits. If the family is unavailable, choose another suitable permitted family or work directly.
+Use current worker options or consult `list_agent_models` once this turn when needed and available. If discovery fails, rely on the dispatch tool's options and known inheritance behavior.
+
+If the user requires a specific model, report unavailability and substitute only as authorized. Otherwise, prefer the newest compatible version in the chosen family. Compare version components numerically and fall back from newest to oldest within that family. Never invent IDs. If the effective family is unavailable, unknown, or outside the root's limits, choose another suitable permitted family or work directly.
 
 Choose supported effort for the subtask. Luna often benefits from `high`. Use lighter effort for quick work or choose `xhigh` or `max` directly when depth helps. Avoid automatically inheriting `persistent`. See [model guidance](references/model-guidance.md) for uncertain availability or overrides.
 
